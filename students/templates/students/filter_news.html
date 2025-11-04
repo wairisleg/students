@@ -1,0 +1,48 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Фильтр новостей</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <h1 class="title">Фильтр новостей по группе</h1>
+
+    <a href="{% url 'news_list' %}" class="back-link">Назад на главную</a>
+
+    <form method="GET" class="filter-form">
+        <select name="group" onchange="this.form.submit()">
+            <option value="">Все группы</option>
+            {% for g in groups %}
+                <option value="{{ g }}" {% if g == selected_group %}selected{% endif %}>
+                    {{ g }}
+                </option>
+            {% endfor %}
+        </select>
+    </form>
+
+    <div class="news-list">
+        {% for item in news %}
+            <div class="news-card">
+                <h2>{{ item.title }}</h2>
+                <p><strong>Группа:</strong> {{ item.group }}</p>
+
+                {% if item.image %}
+                    <img src="{{ item.image.url }}" alt="{{ item.title }}" style="max-width:200px;">
+                {% endif %}
+
+                <div class="actions">
+                    <a href="{% url 'news_detail' item.id %}">Подробнее</a>
+                    <a href="{% url 'edit_news' item.id %}">Редактировать</a>
+                    <a href="{% url 'delete_news' item.id %}">Удалить</a>
+                </div>
+            </div>
+        {% empty %}
+            <p>Нет новостей для выбранной группы.</p>
+        {% endfor %}
+    </div>
+</body>
+</html>

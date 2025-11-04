@@ -1,0 +1,24 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ news.title }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="news-detail">
+        <h1>{{ news.title }}</h1>
+        <p><strong>Группа:</strong> {{ news.group }}</p>
+        <p>{{ news.content }}</p>
+
+        {% if news.image %}
+            <img src="{{ news.image.url }}" alt="{{ news.title }}" style="max-width:400px;">
+        {% endif %}
+
+        <a class="back-link" href="{% url 'news_list' %}">← Назад к списку</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,42 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новости шараги</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <h1 class="title">Новости шараги</h1>
+
+    <a href="{% url 'add_news' %}" class="btn-add">Добавить новость</a>
+    <a href="{% url 'filter_news' %}" class="btn-add">Фильтр по группам</a>
+    <a href="{% url 'prof_list' %}" class="btn-add">Профиль</a>
+
+    {% if news %}
+        <div class="news-list">
+            {% for item in news %}
+                <div class="news-card">
+                    <h2>{{ item.title }}</h2>
+                    <p><strong>Группа:</strong> {{ item.group }}</p>
+
+                    {% if item.image %}
+                        <img src="{{ item.image.url }}" alt="{{ item.title }}" style="max-width:200px;">
+                    {% endif %}
+
+                    <div class="actions">
+                        <a href="{% url 'news_detail' item.id %}">Подробнее</a>
+                        <a href="{% url 'edit_news' item.id %}">Редактировать</a>
+                        <a href="{% url 'delete_news' item.id %}">Удалить</a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>Новостей пока нет</p>
+    {% endif %}
+</body>
+</html>
+
